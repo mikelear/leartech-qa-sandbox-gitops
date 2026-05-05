@@ -1,0 +1,17 @@
+# Sandbox helmfile — minimal set, only the QA canary.
+# Promotion PRs targeting this file bump leartech-qa-canary's version.
+# Lighthouse fires leartech-gate on those PRs to validate the flow.
+#
+# This file does not deploy to any cluster. It exists only so that
+# leartech-gate's beaver-lib helmfile parser sees a real helmfile shape.
+
+helmDefaults:
+  wait: true
+  timeout: 300
+
+releases:
+  - chart: leartech-qa-canary
+    name: leartech-qa-canary
+    version: 0.1.0                # bumped by spike validation runs
+    values:
+      - replicas: 1
