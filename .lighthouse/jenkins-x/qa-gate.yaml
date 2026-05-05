@@ -1,0 +1,28 @@
+# Thin wrapper firing the catalog's qa-gate task on every PR to this
+# sandbox repo. Promotion PRs that bump leartech-qa-canary's version
+# trigger this; the gate evaluates the shift-left-tests quill against
+# the result-store and posts a check status.
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  creationTimestamp: null
+  name: qa-gate
+spec:
+  pipelineSpec:
+    tasks:
+    - name: qa-gate
+      resources: {}
+      taskSpec:
+        metadata: {}
+        stepTemplate:
+          image: uses:mikelear/leartech-pipeline-catalog/tasks/qa-gate/pullrequest.yaml@main
+          name: ""
+          resources: {}
+          workingDir: /workspace/source
+        steps:
+        - name: ""
+          resources: {}
+  podTemplate: {}
+  serviceAccountName: tekton-bot
+  timeout: 5m0s
+status: {}
